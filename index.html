@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Méridien Conseil — Cabinet d'Études, de Conseil et de Formation | Yaoundé</title>
+<meta name="description" content="Méridien Conseil, cabinet d'excellence basé à Yaoundé, partenaire stratégique des bailleurs de fonds et cabinets internationaux pour vos études, évaluations, AMO et ingénierie de projet en Afrique Centrale.">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --navy-950:#0B1523;
+    --navy-900:#0E1A2B;
+    --navy-800:#16273F;
+    --navy-700:#223554;
+    --green-900:#152F26;
+    --green-800:#1E4638;
+    --green-700:#28553F;
+    --gold-500:#C6963E;
+    --gold-400:#D9AE5D;
+    --gold-100:#F2E4C6;
+    --paper:#EFF1EC;
+    --paper-2:#E6E9E1;
+    --white:#FCFCFA;
+    --ink:#151A17;
+    --ink-70:rgba(21,26,23,.68);
+    --ink-50:rgba(21,26,23,.5);
+    --line:#D3D6CB;
+    --line-dark:rgba(255,255,255,.14);
+    --radius:2px;
+    --max:1180px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+
+  .geo-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+  }
+  .geo-tag .dot{
+    width:5px;height:5px;border-radius:50%;
+    background:var(--gold-500);
+    box-shadow:0 0 0 3px rgba(198,150,62,.22);
+    flex:none;
+  }
+  .geo-tag.on-dark{color:var(--gold-400);}
+  .geo-tag.on-light{color:var(--green-700);}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--green-700);
+    display:block;
+    margin-bottom:16px;
+  }
+  .eyebrow.on-dark{color:var(--gold-400);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:var(--radius);
+    font-weight:600;
+    font-size:14.5px;
+    letter-spacing:.01em;
+    border:1px solid transparent;
+    transition:all .18s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold-500);color:var(--navy-950);}
+  .btn-gold:hover{background:var(--gold-400);transform:translateY(-1px);}
+  .btn-ghost-dark{border-color:rgba(255,255,255,.32);color:var(--white);}
+  .btn-ghost-dark:hover{border-color:var(--gold-400);color:var(--gold-400);}
+  .btn-outline{border-color:var(--navy-900);color:var(--navy-900);}
+  .btn-outline:hover{background:var(--navy-900);color:var(--white);}
+  .btn-arrow{transition:transform .18s ease;}
+  .btn:hover .btn-arrow{transform:translateX(3px);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(11,21,35,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:600;font-size:21px;
+    color:var(--white);letter-spacing:-0.01em;
+    display:flex;flex-direction:column;line-height:1.05;
+  }
+  .logo span{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;font-weight:400;letter-spacing:.22em;
+    color:var(--gold-400);text-transform:uppercase;margin-top:4px;
+  }
+  nav.main-nav{display:flex;align-items:center;gap:38px;}
+  nav.main-nav a{
+    font-size:14px;color:rgba(255,255,255,.82);font-weight:500;
+    position:relative;padding:4px 0;transition:color .15s;
+  }
+  nav.main-nav a:hover{color:var(--white);}
+  nav.main-nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold-400);transition:width .2s ease;
+  }
+  nav.main-nav a:hover::after{width:100%;}
+  .nav-actions{display:flex;align-items:center;gap:22px;}
+  .burger{display:none;background:none;border:none;color:var(--white);padding:6px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 8%, rgba(198,150,62,.10), transparent 60%),
+      linear-gradient(180deg,var(--navy-950),var(--navy-900) 55%, var(--navy-800));
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:96px 0 110px;
+  }
+  .hero-map{
+    position:absolute;inset:0;
+    opacity:.5;
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:64px;
+    position:relative;z-index:2;
+    align-items:end;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,58px);
+    color:var(--white);
+    max-width:15ch;
+    margin-top:22px;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--gold-400);
+  }
+  .hero-sub{
+    font-size:17px;line-height:1.65;
+    color:rgba(255,255,255,.72);
+    max-width:46ch;margin-top:26px;
+  }
+  .hero-cta-row{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+  .hero-aside{
+    border-left:1px solid var(--line-dark);
+    padding-left:36px;
+  }
+  .hero-aside-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.45);margin-bottom:18px;display:block;
+  }
+  .hero-dest{display:flex;flex-direction:column;gap:13px;}
+  .hero-dest-item{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:13px;border-bottom:1px solid var(--line-dark);
+    font-size:14.5px;
+  }
+  .hero-dest-item:last-child{border-bottom:none;padding-bottom:0;}
+  .hero-dest-item b{font-weight:600;color:var(--white);}
+  .hero-dest-item span{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold-400);
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:104px 0;}
+  .section-head{
+    max-width:640px;margin-bottom:56px;
+  }
+  .section-head h2{font-size:clamp(26px,3vw,38px);}
+  .section-head p.lead{
+    margin-top:18px;font-size:16.5px;color:var(--ink-70);line-height:1.7;
+  }
+
+  /* ---------- ABOUT + STATS ---------- */
+  .about{background:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+  .about-text p{color:var(--ink-70);font-size:16px;line-height:1.75;}
+  .about-text p + p{margin-top:16px;}
+  .stats-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .stat-box{background:var(--white);padding:30px 26px;}
+  .stat-num{
+    font-family:'Fraunces',serif;font-weight:600;font-size:40px;color:var(--green-800);
+    display:flex;align-items:baseline;gap:2px;
+  }
+  .stat-num sup{font-size:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .stat-label{margin-top:8px;font-size:13.5px;color:var(--ink-70);line-height:1.4;}
+
+  /* ---------- EXPERTISE ---------- */
+  .expertise{background:var(--paper-2);}
+  .expertise-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .exp-card{
+    background:var(--paper-2);padding:38px 32px;
+    transition:background .2s ease;
+    position:relative;
+  }
+  .exp-card:hover{background:var(--white);}
+  .exp-card .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--green-700);
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+  .exp-card h3{font-size:19px;margin-top:16px;line-height:1.3;}
+  .exp-card p{margin-top:12px;font-size:14.5px;color:var(--ink-70);line-height:1.6;}
+
+  /* ---------- PARTNERSHIP (dark green) ---------- */
+  .partner{
+    background:linear-gradient(160deg,var(--green-900),var(--green-800) 65%);
+    color:var(--white);
+  }
+  .partner-top{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:60px;
+  }
+  .partner h2{color:var(--white);font-size:clamp(26px,3vw,38px);max-width:16ch;}
+  .partner-top p{color:rgba(255,255,255,.72);font-size:16px;line-height:1.7;}
+  .partner-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .partner-card{
+    background:var(--green-900);padding:30px 24px;
+  }
+  .partner-card .num{
+    font-family:'IBM Plex Mono',monospace;color:var(--gold-400);font-size:13px;
+    letter-spacing:.08em;
+  }
+  .partner-card h4{
+    color:var(--white);font-size:16.5px;margin-top:14px;line-height:1.35;
+  }
+  .partner-card p{
+    margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.66);line-height:1.6;
+  }
+  .partner-cta{
+    margin-top:52px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  }
+  .partner-cta p{font-size:15px;color:rgba(255,255,255,.75);max-width:44ch;}
+
+  /* ---------- REFERENCES ---------- */
+  .refs{background:var(--white);}
+  .refs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .ref-card{
+    border:1px solid var(--line);padding:0;
+    display:flex;flex-direction:column;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .ref-card:hover{border-color:var(--green-700);transform:translateY(-3px);}
+  .ref-media{
+    height:150px;background:linear-gradient(135deg,var(--navy-900),var(--green-800));
+    position:relative;overflow:hidden;
+  }
+  .ref-media .geo-tag{position:absolute;bottom:14px;left:18px;color:var(--gold-400);}
+  .ref-body{padding:26px 24px 28px;flex:1;display:flex;flex-direction:column;}
+  .ref-sector{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--green-700);
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+  .ref-body h3{font-size:18px;margin-top:12px;line-height:1.35;}
+  .ref-body p{margin-top:10px;font-size:14px;color:var(--ink-70);line-height:1.6;flex:1;}
+  .ref-foot{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-50);display:flex;justify-content:space-between;
+  }
+
+  /* ---------- CONTACT BAND ---------- */
+  .cta-band{
+    background:var(--navy-950);color:var(--white);
+    padding:76px 0;
+  }
+  .cta-band-inner{
+    display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;
+  }
+  .cta-band h2{color:var(--white);font-size:clamp(24px,3vw,34px);max-width:18ch;}
+  .cta-band-actions{display:flex;gap:16px;flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-950);color:rgba(255,255,255,.7);border-top:1px solid var(--line-dark);}
+  .foot-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;
+    padding:64px 0 48px;
+  }
+  .foot-brand .logo{margin-bottom:18px;}
+  .foot-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.55);max-width:34ch;}
+  .foot-col h5{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--gold-400);margin-bottom:18px;
+  }
+  .foot-col ul li{margin-bottom:11px;}
+  .foot-col ul li a{font-size:14px;color:rgba(255,255,255,.68);transition:color .15s;}
+  .foot-col ul li a:hover{color:var(--white);}
+  .foot-bottom{
+    border-top:1px solid var(--line-dark);padding:26px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  }
+  .foot-bottom p{font-size:12.5px;color:rgba(255,255,255,.42);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    nav.main-nav{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;gap:44px;}
+    .hero-aside{border-left:none;border-top:1px solid var(--line-dark);padding-left:0;padding-top:28px;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .expertise-grid{grid-template-columns:1fr 1fr;}
+    .partner-top{grid-template-columns:1fr;gap:28px;}
+    .partner-grid{grid-template-columns:1fr 1fr;}
+    .refs-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    section{padding:72px 0;}
+    .expertise-grid{grid-template-columns:1fr;}
+    .partner-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;padding-bottom:32px;}
+    .cta-band-inner{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold-500);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <a href="#top" class="logo">MÉRIDIEN CONSEIL<span>Études · Conseil · Formation</span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#cabinet">Le Cabinet</a>
+      <a href="#expertises">Nos Expertises</a>
+      <a href="#references">Références</a>
+      <a href="#partenariats">Partenariats</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-gold">Devenir Partenaire</a>
+      <button class="burger" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <svg class="hero-map" viewBox="0 0 1180 560" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="#D9AE5D" stroke-width="1" fill="none" opacity="0.35">
+        <path d="M 760 330 C 700 250, 640 160, 560 70"/>
+        <path d="M 760 330 C 640 300, 480 240, 300 150"/>
+        <path d="M 760 330 C 850 260, 950 220, 1080 190"/>
+        <path d="M 760 330 C 720 400, 640 460, 520 500"/>
+      </g>
+      <g fill="#D9AE5D">
+        <circle cx="760" cy="330" r="4"/>
+        <circle cx="560" cy="70" r="2.5" opacity="0.7"/>
+        <circle cx="300" cy="150" r="2.5" opacity="0.7"/>
+        <circle cx="1080" cy="190" r="2.5" opacity="0.7"/>
+        <circle cx="520" cy="500" r="2.5" opacity="0.7"/>
+      </g>
+    </svg>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="geo-tag on-dark"><span class="dot"></span>3°52'04" N · 11°30'08" E — YAOUNDÉ, CAMEROUN</span>
+        <h1>Un ancrage à Yaoundé. Une exigence <em>sans frontières.</em></h1>
+        <p class="hero-sub">Méridien Conseil accompagne bailleurs de fonds, institutions publiques et cabinets internationaux dans la conduite de leurs missions d'études, d'évaluation et d'ingénierie de projet en Afrique Centrale — avec la rigueur méthodologique attendue sur les marchés de prestations intellectuelles les plus exigeants.</p>
+        <div class="hero-cta-row">
+          <a href="#expertises" class="btn btn-gold">Explorer nos expertises <span class="btn-arrow">→</span></a>
+          <a href="#contact" class="btn btn-ghost-dark">Nous rencontrer</a>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <span class="hero-aside-label">Rayonnement régional depuis Yaoundé</span>
+        <div class="hero-dest">
+          <div class="hero-dest-item"><b>Zone CEMAC</b><span>Cameroun · Gabon · Tchad · Congo</span></div>
+          <div class="hero-dest-item"><b>Bailleurs partenaires</b><span>AFD · BM · BAD · UE</span></div>
+          <div class="hero-dest-item"><b>Groupements actifs</b><span>Co-traitance internationale</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + STATS -->
+  <section class="about" id="cabinet">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow">Le Cabinet</span>
+          <h2>Une expertise camerounaise structurée aux standards internationaux</h2>
+          <div class="about-text" style="margin-top:24px;">
+            <p>Méridien Conseil est un cabinet d'études, de conseil et de formation basé à Yaoundé, constitué pour répondre aux exigences méthodologiques, fiduciaires et déontologiques des marchés de prestations intellectuelles financés par les partenaires techniques et financiers.</p>
+            <p>Notre positionnement repose sur une double capacité : une connaissance fine du contexte institutionnel camerounais et régional, et une maîtrise opérationnelle des procédures, référentiels qualité et exigences de reporting des bailleurs de fonds internationaux.</p>
+            <p>Nous intervenons en direct pour le compte de commanditaires publics et privés, ainsi qu'en groupement — sous-traitance ou co-traitance — aux côtés de cabinets internationaux souhaitant sécuriser leur ancrage local en Afrique Centrale.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num">12<sup>ans</sup></div>
+              <div class="stat-label">D'intervention continue sur les marchés d'études et de conseil</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">80<sup>+</sup></div>
+              <div class="stat-label">Missions réalisées pour des commanditaires publics, privés et institutionnels</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">6<sup>pays</sup></div>
+              <div class="stat-label">Couverts en zone CEMAC et Afrique Centrale</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">40<sup>+</sup></div>
+              <div class="stat-label">Experts qualifiés mobilisables selon les besoins de mission</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="expertise" id="expertises">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nos Expertises</span>
+        <h2>Six domaines d'intervention, une même exigence méthodologique</h2>
+        <p class="lead">Des études sectorielles à l'ingénierie de programme, nous couvrons l'ensemble du cycle de projet attendu par les bailleurs et les maîtrises d'ouvrage publiques.</p>
+      </div>
+      <div class="expertise-grid reveal">
+        <article class="exp-card">
+          <span class="tag">Études & Évaluations</span>
+          <h3>Études & évaluations de politiques publiques</h3>
+          <p>Diagnostics sectoriels, évaluations d'impact et de performance, revues à mi-parcours et évaluations finales de programmes.</p>
+        </article>
+        <article class="exp-card">
+          <span class="tag">AMO</span>
+          <h3>Assistance à Maîtrise d'Ouvrage</h3>
+          <p>Appui aux maîtres d'ouvrage publics dans le pilotage, la passation des marchés et le suivi technique et financier de projets.</p>
+        </article>
+        <article class="exp-card">
+          <span class="tag">Ingénierie</span>
+          <h3>Ingénierie de projets & programmes</h3>
+          <p>Structuration, montage et suivi-évaluation de projets de développement, du cadrage stratégique à la mise en œuvre opérationnelle.</p>
+        </article>
+        <article class="exp-card">
+          <span class="tag">Gouvernance</span>
+          <h3>Gouvernance & réformes institutionnelles</h3>
+          <p>Accompagnement des réformes de l'action publique, appui à la modernisation administrative et au renforcement institutionnel.</p>
+        </article>
+        <article class="exp-card">
+          <span class="tag">Formation</span>
+          <h3>Renforcement de capacités & formation</h3>
+          <p>Programmes de formation sur mesure pour équipes projets, cadres de l'administration et partenaires opérationnels.</p>
+        </article>
+        <article class="exp-card">
+          <span class="tag">Territoires</span>
+          <h3>Développement local & décentralisation</h3>
+          <p>Appui aux collectivités territoriales, planification locale et accompagnement des dynamiques de décentralisation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTENARIATS & SOUS-TRAITANCE -->
+  <section class="partner" id="partenariats">
+    <div class="wrap">
+      <div class="partner-top reveal">
+        <div>
+          <span class="eyebrow on-dark">Espace Partenariats & Sous-traitance</span>
+          <h2>Votre point d'ancrage en Afrique Centrale</h2>
+        </div>
+        <p>Cabinets internationaux et bailleurs de fonds nous sollicitent pour sécuriser la composante locale de leurs offres et de leurs missions. Nous structurons nos collaborations en sous-traitance comme en co-traitance, avec un même niveau d'exigence sur la qualité des livrables et le respect des délais contractuels.</p>
+      </div>
+      <div class="partner-grid reveal">
+        <div class="partner-card">
+          <span class="num">01</span>
+          <h4>Conformité procédures bailleurs</h4>
+          <p>Maîtrise opérationnelle des guides de passation et exigences de reporting AFD, Banque Mondiale, BAD et Union Européenne.</p>
+        </div>
+        <div class="partner-card">
+          <span class="num">02</span>
+          <h4>Mobilisation rapide d'experts</h4>
+          <p>Vivier d'experts nationaux et régionaux mobilisables sur profil, dans des délais compatibles avec les contraintes de soumission.</p>
+        </div>
+        <div class="partner-card">
+          <span class="num">03</span>
+          <h4>Connaissance du terrain et des circuits locaux</h4>
+          <p>Lecture fine des institutions camerounaises et de la zone CEMAC, appui logistique et facilitation des missions terrain.</p>
+        </div>
+        <div class="partner-card">
+          <span class="num">04</span>
+          <h4>Reporting bilingue FR/EN</h4>
+          <p>Production de livrables et de rapports conformes aux standards attendus par les partenaires techniques et financiers internationaux.</p>
+        </div>
+      </div>
+      <div class="partner-cta reveal">
+        <p>Vous préparez une offre nécessitant un partenaire local qualifié en Afrique Centrale ? Discutons des modalités d'un groupement.</p>
+        <a href="#contact" class="btn btn-gold">Proposer un groupement <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉFÉRENCES -->
+  <section class="refs" id="references">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Références & Projets</span>
+        <h2>Des missions représentatives de notre exigence</h2>
+        <p class="lead">Une sélection de missions conduites en direct ou en groupement, illustrant l'étendue de nos capacités d'intervention.</p>
+      </div>
+      <div class="refs-grid reveal">
+        <article class="ref-card">
+          <div class="ref-media"><span class="geo-tag">Cameroun</span></div>
+          <div class="ref-body">
+            <span class="ref-sector">Décentralisation</span>
+            <h3>Évaluation d'un programme d'appui aux collectivités territoriales</h3>
+            <p>Évaluation finale d'un programme national d'appui à la décentralisation, pour le compte d'un bailleur international.</p>
+            <div class="ref-foot"><span>Bailleur international</span><span>Mission achevée</span></div>
+          </div>
+        </article>
+        <article class="ref-card">
+          <div class="ref-media"><span class="geo-tag">Zone CEMAC</span></div>
+          <div class="ref-body">
+            <span class="ref-sector">Infrastructures</span>
+            <h3>AMO pour un programme régional d'infrastructures</h3>
+            <p>Assistance à maîtrise d'ouvrage en co-traitance avec un cabinet international, sur un programme régional multi-pays.</p>
+            <div class="ref-foot"><span>Co-traitance internationale</span><span>Mission en cours</span></div>
+          </div>
+        </article>
+        <article class="ref-card">
+          <div class="ref-media"><span class="geo-tag">Cameroun</span></div>
+          <div class="ref-body">
+            <span class="ref-sector">Gouvernance publique</span>
+            <h3>Appui à la réforme d'un dispositif de gestion des finances publiques</h3>
+            <p>Diagnostic institutionnel et appui à la mise en œuvre d'une réforme sectorielle, pour un ministère national.</p>
+            <div class="ref-foot"><span>Ministère sectoriel</span><span>Mission achevée</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" id="contact-band" style="padding:0;">
+    <div class="wrap cta-band-inner">
+      <h2>Discutons de votre prochaine mission ou d'un groupement en Afrique Centrale.</h2>
+      <div class="cta-band-actions">
+        <a href="#contact" class="btn btn-gold">Nous contacter <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo">MÉRIDIEN CONSEIL<span>Études · Conseil · Formation</span></a>
+        <p>Cabinet d'études, de conseil et de formation basé à Yaoundé, partenaire des institutions publiques, des bailleurs de fonds et des cabinets internationaux en Afrique Centrale.</p>
+        <div style="margin-top:20px;">
+          <span class="geo-tag on-dark"><span class="dot"></span>3°52'04" N · 11°30'08" E</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#cabinet">Le Cabinet</a></li>
+          <li><a href="#expertises">Nos Expertises</a></li>
+          <li><a href="#references">Références & Projets</a></li>
+          <li><a href="#partenariats">Partenariats</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#">Avenue Winston Churchill, Bastos</a></li>
+          <li><a href="#">Yaoundé, Cameroun</a></li>
+          <li><a href="tel:+237000000000">+237 6XX XX XX XX</a></li>
+          <li><a href="mailto:contact@meridien-conseil.cm">contact@meridien-conseil.cm</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Cabinet</h5>
+        <ul>
+          <li><a href="#">Devenir partenaire</a></li>
+          <li><a href="#">Rejoindre notre réseau d'experts</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <p>© 2026 Méridien Conseil — Cabinet d'études, de conseil et de formation. Tous droits réservés.</p>
+      <p>Yaoundé · Cameroun · Afrique Centrale</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('is-visible'));
+  }
+
+  // Mobile burger -> simple toggle of a fullscreen nav (basic, accessible fallback)
+  const burger = document.querySelector('.burger');
+  const mainNav = document.querySelector('.main-nav');
+  burger.addEventListener('click', ()=>{
+    const isOpen = mainNav.style.display === 'flex';
+    mainNav.style.display = isOpen ? 'none' : 'flex';
+    mainNav.style.flexDirection = 'column';
+    mainNav.style.position = 'fixed';
+    mainNav.style.top = '76px';
+    mainNav.style.left = '0';
+    mainNav.style.right = '0';
+    mainNav.style.background = 'rgba(11,21,35,.98)';
+    mainNav.style.padding = '24px 32px';
+    mainNav.style.gap = '20px';
+    mainNav.style.borderBottom = '1px solid rgba(255,255,255,.14)';
+  });
+</script>
+
+</body>
+</html>
